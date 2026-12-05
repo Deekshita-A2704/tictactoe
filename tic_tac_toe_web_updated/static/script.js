@@ -6,6 +6,9 @@ const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 const restartButton = document.getElementById("restart");
 
+let playerSymbol = "X";
+let aiSymbol = "O";
+
 // Create an empty board
 let board = ["", "", "", "", "", "", "", "", ""];
 
@@ -23,7 +26,18 @@ const winningCombinations = [
     [0, 4, 8],
     [2, 4, 6]
 ];
+const choices = document.querySelectorAll('input[name="symbol"]');
 
+choices.forEach(choice => {
+    choice.addEventListener("change", () => {
+
+        playerSymbol = choice.value;
+        aiSymbol = playerSymbol === "X" ? "O" : "X";
+
+        restartGame();
+
+    });
+});
 
 // Handle player click
 async function playerMove(event) {
@@ -36,10 +50,11 @@ async function playerMove(event) {
     }
 
     // Place X
-    board[index] = "X";
+   // Place player's symbol
+    board[index] = playerSymbol;
 
-    event.target.textContent = "X";
-    event.target.classList.add("x");
+    event.target.textContent = playerSymbol;
+    event.target.classList.add(playerSymbol.toLowerCase());
 
     // Check game result
     if (checkGameResult()) {
@@ -61,7 +76,8 @@ async function playerMove(event) {
             },
 
             body: JSON.stringify({
-                board: board
+                board: board,
+                aiSymbol: aiSymbol
             })
         });
 
@@ -72,10 +88,11 @@ async function playerMove(event) {
         const data = await response.json();
 
         // Place AI's O
-        board[data.move] = "O";
+        // Place AI's symbol
+        board[data.move] = aiSymbol;
 
-        cells[data.move].textContent = "O";
-        cells[data.move].classList.add("o");
+        cells[data.move].textContent = aiSymbol;
+        cells[data.move].classList.add(aiSymbol.toLowerCase());
 
         // Check game result again
         if (!checkGameResult()) {
@@ -110,8 +127,7 @@ function checkGameResult() {
             board[b] === board[c]
         ) {
 
-            statusText.textContent =
-                board[a] === "X" ? "You won!" : "AI wins!";
+            statusText.textContent = board[a] === playerSymbol ? "You won!" : "AI wins!";
 
             gameActive = false;
 
