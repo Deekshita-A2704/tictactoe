@@ -30,9 +30,11 @@ const choices = document.querySelectorAll('input[name="symbol"]');
 
 choices.forEach(choice => {
     choice.addEventListener("change", () => {
+        
 
         playerSymbol = choice.value;
         aiSymbol = playerSymbol === "X" ? "O" : "X";
+        document.getElementById("ai-symbol").textContent = aiSymbol;
 
         restartGame();
 
@@ -70,16 +72,17 @@ async function playerMove(event) {
 
         const response = await fetch("/ai-move", {
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 board: board,
-                aiSymbol: aiSymbol
+                aiSymbol: aiSymbol,
+                playerSymbol: playerSymbol
             })
         });
+
+        
 
         if (!response.ok) {
             throw new Error("AI request failed");

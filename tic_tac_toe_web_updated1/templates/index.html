@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,17 +24,16 @@
 
             <div class="player">
                 <h3>YOU</h3>
+
                 <label>
                     <input type="radio" name="symbol" value="X" checked>
                     X
                 </label>
-                
+
                 <label>
-                    <input type="radio" name="symbol" value="O>
+                    <input type="radio" name="symbol" value="O">
                     O
                 </label>
-
-                
             </div>
 
             <div class="player">
@@ -43,7 +43,7 @@
 
         </div>
 
-        <h2 id="status">Your Turn!</h2>
+        <h2 id="status">Your turn!</h2>
 
         <div class="game-board">
 
@@ -68,5 +68,4 @@
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
-
 </html>
